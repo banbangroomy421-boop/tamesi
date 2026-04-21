@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>受講生の変化ストーリー | Bright Up</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+:root {
+  --navy: #1c2c44;
+  --navy-2: #243650;
+  --navy-3: #2e435f;
+  --white: #ffffff;
+  --offwhite: #f5f7fa;
+  --g100: #eef1f6;
+  --g200: #d5dce8;
+  --g400: #8898b3;
+  --g600: #4f6070;
+  --red: #c0392b;
+}
+body { font-family: 'Noto Sans JP', sans-serif; background: var(--white); color: var(--navy); -webkit-font-smoothing: antialiased; }
+
+/* ── HEADER ── */
+.hd { background: var(--navy); height: 52px; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; position: sticky; top: 0; z-index: 100; }
+.hd-logo { font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 2px; }
+.hd-tag { font-size: 11px; color: var(--g400); }
+
+/* ── HERO ── */
+.hero { background: var(--navy); padding: 56px 20px 48px; text-align: center; }
+.hero-eye { font-size: 10px; font-weight: 700; letter-spacing: 4px; color: var(--g400); display: block; margin-bottom: 18px; text-transform: uppercase; }
+.hero-h1 { font-size: clamp(22px, 5vw, 38px); font-weight: 900; color: var(--white); line-height: 1.3; margin-bottom: 14px; }
+.hero-p { font-size: 12px; color: var(--g400); line-height: 1.9; max-width: 480px; margin: 0 auto 40px; }
+
+/* hero summary cards */
+.hero-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 480px; margin: 0 auto; }
+.hero-card { background: var(--navy-2); border: 1px solid var(--navy-3); border-radius: 4px; padding: 16px 8px; text-align: center; }
+.hero-card-n { font-size: 24px; font-weight: 900; color: var(--white); display: block; line-height: 1; margin-bottom: 4px; }
+.hero-card-l { font-size: 10px; color: var(--g400); font-weight: 400; }
+
+/* ── NAV ── */
+.snav { background: var(--white); border-bottom: 1px solid var(--g200); display: flex; overflow-x: auto; scrollbar-width: none; position: sticky; top: 52px; z-index: 90; }
+.snav::-webkit-scrollbar { display: none; }
+.snav-a { flex-shrink: 0; padding: 13px 16px; font-size: 11px; font-weight: 500; color: var(--g400); text-decoration: none; border-bottom: 2px solid transparent; white-space: nowrap; transition: all .2s; }
+.snav-a:hover { color: var(--navy); }
+.snav-a.on { color: var(--navy); border-bottom-color: var(--navy); font-weight: 700; }
+
+/* ── STORY ── */
+.stories { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+.story { padding: 52px 0; border-bottom: 1px solid var(--g200); }
+.story:last-child { border-bottom: none; }
+
+/* index row */
+.s-idx { display: flex; align-items: center; gap: 10px; margin-bottom: 18px; }
+.s-num { width: 26px; height: 26px; border-radius: 50%; background: var(--navy); color: var(--white); font-size: 11px; font-weight: 700; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.s-genre { font-size: 11px; color: var(--g400); font-weight: 500; }
+
+/* name */
+.s-name { font-size: 22px; font-weight: 900; color: var(--navy); margin-bottom: 4px; }
+.s-sub { font-size: 11px; color: var(--g400); margin-bottom: 20px; }
+
+/* headline */
+.s-hl { font-size: clamp(15px, 3vw, 18px); font-weight: 700; color: var(--navy); line-height: 1.6; padding: 14px 18px; background: var(--offwhite); border-left: 3px solid var(--navy); margin-bottom: 24px; }
+
+/* ── GROWTH BAR ── */
+.growth-wrap { margin-bottom: 24px; }
+.growth-label-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 6px; }
+.growth-lbl { font-size: 10px; font-weight: 700; letter-spacing: 1px; color: var(--g400); text-transform: uppercase; }
+.growth-ratio { font-size: 13px; font-weight: 700; color: var(--navy); }
+.growth-track { position: relative; height: 10px; background: var(--g100); border-radius: 20px; overflow: hidden; margin-bottom: 10px; }
+.growth-fill { height: 100%; border-radius: 20px; background: var(--navy); transition: width 1s ease; }
+.growth-pts { display: flex; justify-content: space-between; }
+.growth-pt { text-align: center; }
+.growth-pt-val { font-size: 16px; font-weight: 900; display: block; color: var(--navy); line-height: 1; }
+.growth-pt-val.dim { color: var(--g400); font-weight: 400; font-size: 14px; }
+.growth-pt-lbl { font-size: 10px; color: var(--g400); display: block; margin-top: 2px; }
+
+/* ── 3 METRICS ── */
+.metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 24px; }
+.met { background: var(--navy); border-radius: 3px; padding: 16px 10px; text-align: center; }
+.met-v { font-size: clamp(17px, 3.5vw, 22px); font-weight: 900; color: var(--white); display: block; line-height: 1.1; margin-bottom: 4px; }
+.met-l { font-size: 10px; color: var(--g400); line-height: 1.4; display: block; }
+
+/* ── TIMELINE ── */
+.timeline { margin-bottom: 0; }
+.tl-title { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--g400); text-transform: uppercase; margin-bottom: 14px; }
+.tl-items { position: relative; padding-left: 20px; }
+.tl-items::before { content: ''; position: absolute; left: 5px; top: 6px; bottom: 6px; width: 1px; background: var(--g200); }
+.tl-item { position: relative; margin-bottom: 18px; padding-left: 16px; }
+.tl-item:last-child { margin-bottom: 0; }
+.tl-dot { position: absolute; left: -20px; top: 5px; width: 11px; height: 11px; border-radius: 50%; background: var(--white); border: 2px solid var(--g200); }
+.tl-item.key .tl-dot { background: var(--navy); border-color: var(--navy); }
+.tl-date { font-size: 10px; font-weight: 700; color: var(--g400); letter-spacing: 1px; margin-bottom: 2px; display: block; }
+.tl-text { font-size: 13px; color: var(--g600); line-height: 1.7; }
+.tl-item.key .tl-text { color: var(--navy); font-weight: 500; }
+
+/* ── BLOCK LABEL ── */
+.blk-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--g400);
+  margin-bottom: 10px;
+  margin-top: 28px;
+}
+.blk-label::before {
+  content: '';
+  display: block;
+  width: 14px;
+  height: 2px;
+  background: var(--navy);
+  flex-shrink: 0;
+}
+
+/* ── HIGHLIGHT BOX ── */
+.highlight { background: var(--offwhite); border-radius: 3px; padding: 16px 18px; margin: 20px 0; display: flex; align-items: flex-start; gap: 12px; }
+.hl-icon { font-size: 20px; flex-shrink: 0; line-height: 1; margin-top: 1px; }
+.hl-text { font-size: 13px; color: var(--g600); line-height: 1.8; }
+.hl-text strong { color: var(--navy); font-weight: 700; }
+
+/* ── CTA ── */
+.cta { background: var(--navy); padding: 60px 24px; text-align: center; }
+.cta-eye { font-size: 10px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--g400); margin-bottom: 18px; display: block; }
+.cta-h { font-size: clamp(20px, 4vw, 30px); font-weight: 900; color: var(--white); line-height: 1.4; margin-bottom: 14px; }
+.cta-p { font-size: 12px; color: var(--g400); line-height: 1.9; max-width: 400px; margin: 0 auto 28px; }
+.cta-btn { display: inline-block; background: var(--white); color: var(--navy); font-size: 14px; font-weight: 700; padding: 14px 36px; border-radius: 3px; text-decoration: none; transition: opacity .2s; }
+.cta-btn:hover { opacity: .85; }
+.cta-note { font-size: 11px; color: var(--g400); margin-top: 14px; }
+.ft { background: var(--navy); border-top: 1px solid var(--navy-2); text-align: center; padding: 18px; font-size: 11px; color: var(--g400); }
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <span class="hd-logo">BRIGHT UP</span>
+  <span class="hd-tag">受講生の変化ストーリー</span>
+</header>
+
+<section class="hero">
+  <span class="hero-eye">Student Stories</span>
+  <h1 class="hero-h1">止まっていた人が、<br>動き出した記録。</h1>
+  <p class="hero-p">育児中、職人歴20年、55歳からの挑戦——それぞれの「止まっていた理由」が、Bright Upとの4ヶ月でどう変わったか。7つのブランドの数字と言葉で記録します。</p>
+  <div class="hero-cards">
+    <div class="hero-card"><span class="hero-card-n">7</span><span class="hero-card-l">受講ブランド</span></div>
+    <div class="hero-card"><span class="hero-card-n">¥555万</span><span class="hero-card-l">最高月商</span></div>
+    <div class="hero-card"><span class="hero-card-n">×85</span><span class="hero-card-l">最大リーチ伸び</span></div>
+  </div>
+</section>
+
+<nav class="snav">
+  <a class="snav-a" href="#s01">01 Sainte-Enfant</a>
+  <a class="snav-a" href="#s02">02 Gypso</a>
+  <a class="snav-a" href="#s03">03 Mitte</a>
+  <a class="snav-a" href="#s04">04 sorara.works</a>
+  <a class="snav-a" href="#s05">05 negne</a>
+  <a class="snav-a" href="#s06">06 anoiro</a>
+  <a class="snav-a" href="#s07">07 doublemoon</a>
+</nav>
+
+<div class="stories">
+
+<!-- ══ 01 Sainte-Enfant ══ -->
+<section class="story" id="s01">
+  <div class="s-idx"><div class="s-num">01</div><span class="s-genre">フランス菓子・季節の焼菓子通販</span></div>
+  <div class="s-name">Sainte-Enfant</div>
+  <div class="s-sub">サンタンファン｜55歳からの挑戦・元銀行員</div>
+  <div class="s-hl">「50代最後の挑戦」が、月商90万円の物語になった。</div>
+
+  <!-- 月商成長バー -->
+  <p class="blk-label">成長の記録</p>
+  <div class="growth-wrap">
+    <div class="growth-label-row">
+      <span class="growth-lbl">月商の変化</span>
+      <span class="growth-ratio">広告費 ¥7,765 → 月商 ¥90万</span>
+    </div>
+    <div class="growth-track"><div class="growth-fill" style="width:90%"></div></div>
+    <div class="growth-pts">
+      <div class="growth-pt"><span class="growth-pt-val dim">停滞</span><span class="growth-pt-lbl">入講前</span></div>
+      <div class="growth-pt"><span class="growth-pt-val">¥90万</span><span class="growth-pt-lbl">入講翌月</span></div>
+    </div>
+  </div>
+
+  <p class="blk-label">主要指標</p>
+  <div class="metrics">
+    <div class="met"><span class="met-v">¥90万</span><span class="met-l">入講翌月の月商</span></div>
+    <div class="met"><span class="met-v">4.39%</span><span class="met-l">購入率<br>（業界平均3%）</span></div>
+    <div class="met"><span class="met-v">+189人</span><span class="met-l">1投稿での<br>フォロワー増加</span></div>
+  </div>
+
+  <p class="blk-label">転換の経緯</p>
+  <div class="timeline">
+    <div class="tl-items">
+      <div class="tl-item">
+        <span class="tl-date">入講前</span>
+        <p class="tl-text">リピーター率85〜90%の安定した顧客基盤を持ちながら、Instagram発信がほとんどできていなかった</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">初回ZOOM（2026年1月）</span>
+        <p class="tl-text">「55歳だからこそ、挑戦する」——一言でコンセプトが決まった</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年1月</span>
+        <p class="tl-text">水引きの梅をあしらった投稿が14万回閲覧。フォロワー+189人、広告費7,765円で月商90万円を達成</p>
+      </div>
+    </div>
+  </div>
+  <p class="blk-label">要点</p>
+  <div class="highlight">
+    <span class="hl-icon">📌</span>
+    <p class="hl-text">「何か気の利いたことを言わなければ」というプレッシャーが手を止めていた。コンセプトが決まった瞬間、発信が動き出した。</p>
+  </div>
+</section>
+
+<!-- ══ 02 Gypso ══ -->
+<section class="story" id="s02">
+  <div class="s-idx"><div class="s-num">02</div><span class="s-genre">命名書作家</span></div>
+  <div class="s-name">Gypso（ジプソ）</div>
+  <div class="s-sub">元医療事務・3歳児育児中</div>
+  <div class="s-hl">1月は1点のみ。3月は10分で完売した。</div>
+
+  <!-- ×21倍の成長バー -->
+  <p class="blk-label">成長の記録</p>
+  <div class="growth-wrap">
+    <div class="growth-label-row">
+      <span class="growth-lbl">月商の変化</span>
+      <span class="growth-ratio">×21倍</span>
+    </div>
+    <div class="growth-track"><div class="growth-fill" style="width:95%"></div></div>
+    <div class="growth-pts">
+      <div class="growth-pt"><span class="growth-pt-val dim">¥8,800</span><span class="growth-pt-lbl">入講前・最高月商</span></div>
+      <div class="growth-pt"><span class="growth-pt-val">¥187,600</span><span class="growth-pt-lbl">入講1ヶ月目</span></div>
+    </div>
+  </div>
+
+  <p class="blk-label">主要指標</p>
+  <div class="metrics">
+    <div class="met"><span class="met-v">×21</span><span class="met-l">売上の伸び率</span></div>
+    <div class="met"><span class="met-v">10分</span><span class="met-l">3月の完売時間</span></div>
+    <div class="met"><span class="met-v">¥23,000</span><span class="met-l">リニューアル後<br>の単価</span></div>
+  </div>
+
+  <p class="blk-label">転換の経緯</p>
+  <div class="timeline">
+    <div class="tl-items">
+      <div class="tl-item">
+        <span class="tl-date">入講前</span>
+        <p class="tl-text">RMCで4ヶ月頑張り月商3万円まで伸ばしたが「1個作るのに時間がかかりすぎる」という壁にぶつかっていた</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">初回ZOOM（2026年1月13日）</span>
+        <p class="tl-text">「起こってないことを心配してもしゃあない」——動けない状態が一言で解消された</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2026年1月</span>
+        <p class="tl-text">1月の販売会初日は1点のみ。しかし感情ではなく数字で原因を分析してコーチへ送った</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2回目ZOOM（2026年2月2日）</span>
+        <p class="tl-text">12月と1月の数字を並べて分解。リースからパンチニードルへの商品リニューアルが決まった</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年3月</span>
+        <p class="tl-text">開始10分で完売。月商187,600円達成</p>
+      </div>
+    </div>
+  </div>
+  <p class="blk-label">要点</p>
+  <div class="highlight">
+    <span class="hl-icon">📌</span>
+    <p class="hl-text">「事実」ではなく<strong>「残した先の感情」</strong>を届ける軸への転換が、コンテンツを根本から変えた。</p>
+  </div>
+</section>
+
+<!-- ══ 03 Mitte ══ -->
+<section class="story" id="s03">
+  <div class="s-idx"><div class="s-num">03</div><span class="s-genre">レザーコードスマホアイテム</span></div>
+  <div class="s-name">Mitte（ミッテ）</div>
+  <div class="s-sub">元看護師・0歳＆2歳育児中</div>
+  <div class="s-hl">0歳・2歳を育てながら、入講1ヶ月目に月商が3倍になった。</div>
+
+  <p class="blk-label">成長の記録</p>
+  <div class="growth-wrap">
+    <div class="growth-label-row">
+      <span class="growth-lbl">月商の変化</span>
+      <span class="growth-ratio">×3倍（1ヶ月目）</span>
+    </div>
+    <div class="growth-track"><div class="growth-fill" style="width:75%"></div></div>
+    <div class="growth-pts">
+      <div class="growth-pt"><span class="growth-pt-val dim">¥8万</span><span class="growth-pt-lbl">入講前</span></div>
+      <div class="growth-pt"><span class="growth-pt-val">¥238,220</span><span class="growth-pt-lbl">入講1ヶ月目</span></div>
+    </div>
+  </div>
+
+  <!-- ROAS図 -->
+  <p class="blk-label">主要指標</p>
+  <div class="metrics">
+    <div class="met"><span class="met-v">ROAS<br>1,100%</span><span class="met-l">広告費用対効果<br>（業界平均の2.5倍）</span></div>
+    <div class="met"><span class="met-v">¥4,600</span><span class="met-l">1個あたりの<br>純利益</span></div>
+    <div class="met"><span class="met-v">10万超</span><span class="met-l">アウトレット<br>初日1時間</span></div>
+  </div>
+
+  <p class="blk-label">転換の経緯</p>
+  <div class="timeline">
+    <div class="tl-items">
+      <div class="tl-item">
+        <span class="tl-date">入講前</span>
+        <p class="tl-text">別のサロンで学びながらも月商8万円前後で停滞。商品の軸もターゲットも噛み合わないまま</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">初回ZOOM（2026年1月6日）</span>
+        <p class="tl-text">「事実だけを先に並べる」——思考の組み立て方が変わった。スタートセットに絞る決断が生まれた</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2回目ZOOM（2026年2月）</span>
+        <p class="tl-text">商品の利益構造を数字で分解。ROAS1,100%が業界平均の2.5倍と判明。スケールの見方が変わった</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年3月</span>
+        <p class="tl-text">アウトレット販売会開始から1時間、購入通知が止まらなかった</p>
+      </div>
+    </div>
+  </div>
+  <p class="blk-label">要点</p>
+  <div class="highlight">
+    <span class="hl-icon">📌</span>
+    <p class="hl-text">「どうせ趣味でしか稼げない」と言っていた夫が、<strong>たった1ヶ月で考えを変えた。</strong></p>
+  </div>
+</section>
+
+<!-- ══ 04 sorara.works ══ -->
+<section class="story" id="s04">
+  <div class="s-idx"><div class="s-num">04</div><span class="s-genre">デニムリメイクバッグ・一点物</span></div>
+  <div class="s-name">sorara.works</div>
+  <div class="s-sub">マルシェ出身・作家歴5年</div>
+  <div class="s-hl">マルシェで「高い」と言われ続けた一点物が、3ヶ月で月商35万を超えた。</div>
+
+  <p class="blk-label">成長の記録</p>
+  <div class="growth-wrap">
+    <div class="growth-label-row">
+      <span class="growth-lbl">月商の変化</span>
+      <span class="growth-ratio">¥10万 → ¥351,800</span>
+    </div>
+    <div class="growth-track"><div class="growth-fill" style="width:88%"></div></div>
+    <div class="growth-pts">
+      <div class="growth-pt"><span class="growth-pt-val dim">¥10万</span><span class="growth-pt-lbl">入講前（停滞）</span></div>
+      <div class="growth-pt"><span class="growth-pt-val">¥351,800</span><span class="growth-pt-lbl">3ヶ月目</span></div>
+    </div>
+  </div>
+
+  <!-- 客単価変化 -->
+  <p class="blk-label">成長の記録</p>
+  <div class="growth-wrap">
+    <div class="growth-label-row">
+      <span class="growth-lbl">客単価の変化</span>
+      <span class="growth-ratio">×2.3倍</span>
+    </div>
+    <div class="growth-track"><div class="growth-fill" style="width:70%"></div></div>
+    <div class="growth-pts">
+      <div class="growth-pt"><span class="growth-pt-val dim">¥9,200</span><span class="growth-pt-lbl">入講前</span></div>
+      <div class="growth-pt"><span class="growth-pt-val">¥21,329</span><span class="growth-pt-lbl">3ヶ月目</span></div>
+    </div>
+  </div>
+
+  <p class="blk-label">主要指標</p>
+  <div class="metrics">
+    <div class="met"><span class="met-v">ROAS<br>4,047%</span><span class="met-l">1円→40円回収</span></div>
+    <div class="met"><span class="met-v">8円</span><span class="met-l">アクセス単価</span></div>
+    <div class="met"><span class="met-v">19.7%</span><span class="met-l">フォロー率</span></div>
+  </div>
+
+  <p class="blk-label">転換の経緯</p>
+  <div class="timeline">
+    <div class="tl-items">
+      <div class="tl-item">
+        <span class="tl-date">入講前</span>
+        <p class="tl-text">オンライン月商10万前後で停滞。マルシェでは「高い」と言われ、単価を上げるタイミングを見つけられなかった</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">初回ZOOM（2026年1月9日）</span>
+        <p class="tl-text">「届ける仕組み」を整えることに集中する方針が固まった。広告設定からリールの目的別作り分けまで方向性が明確に</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年2月</span>
+        <p class="tl-text">リールを変えて広告をかけ直すと数字が一変。1回の販売会で¥164,000を達成</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年3月</span>
+        <p class="tl-text">月商351,800円達成。ROAS4,047%（1円かけたら40円返ってくる）を記録</p>
+      </div>
+    </div>
+  </div>
+  <p class="blk-label">要点</p>
+  <div class="highlight">
+    <span class="hl-icon">📌</span>
+    <p class="hl-text">「売れない理由」を探すのをやめ、<strong>「届ける仕組み」を作ること</strong>に集中した3ヶ月。</p>
+  </div>
+</section>
+
+<!-- ══ 05 negne ══ -->
+<section class="story" id="s05">
+  <div class="s-idx"><div class="s-num">05</div><span class="s-genre">パラコードバッグ</span></div>
+  <div class="s-name">negne（ネグネ）</div>
+  <div class="s-sub">元アパレル副店長</div>
+  <div class="s-hl">シュシュから、パラコードバッグへ。4ヶ月で月商が動き出した。</div>
+
+  <p class="blk-label">成長の記録</p>
+  <div class="growth-wrap">
+    <div class="growth-label-row">
+      <span class="growth-lbl">BASE月商の変化</span>
+      <span class="growth-ratio">¥0 → ¥159,500</span>
+    </div>
+    <div class="growth-track"><div class="growth-fill" style="width:80%"></div></div>
+    <div class="growth-pts">
+      <div class="growth-pt"><span class="growth-pt-val dim">¥0</span><span class="growth-pt-lbl">入講前</span></div>
+      <div class="growth-pt"><span class="growth-pt-val">¥159,500</span><span class="growth-pt-lbl">3ヶ月後</span></div>
+    </div>
+  </div>
+
+  <p class="blk-label">主要指標</p>
+  <div class="metrics">
+    <div class="met"><span class="met-v">¥159,500</span><span class="met-l">3ヶ月後の月商</span></div>
+    <div class="met"><span class="met-v">+338人</span><span class="met-l">広告ゼロで<br>フォロワー増加</span></div>
+    <div class="met"><span class="met-v">¥22,000</span><span class="met-l">新商品の<br>価格帯</span></div>
+  </div>
+
+  <p class="blk-label">転換の経緯</p>
+  <div class="timeline">
+    <div class="tl-items">
+      <div class="tl-item">
+        <span class="tl-date">入講前</span>
+        <p class="tl-text">「ハンドメイドで本業を」という夢を持ちながらBASE売上はゼロ。「変えちゃダメ」という心理的ブロックがかかっていた</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">入講当日（2025年12月30日）</span>
+        <p class="tl-text">Pinterestで見つけたバッグの画像を添えながら「実は雑貨を売りたい」と打ち明けた。コーチの即座な返信で「変えちゃダメ」が崩れた</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">初回ZOOM（2026年1月9日）</span>
+        <p class="tl-text">商品・価格・プレオープン日程・アカウント方針が1時間で全部決まった</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年2月〜3月</span>
+        <p class="tl-text">広告ゼロでフォロワー+338人。月商159,500円達成</p>
+      </div>
+    </div>
+  </div>
+  <p class="blk-label">要点</p>
+  <div class="highlight">
+    <span class="hl-icon">📌</span>
+    <p class="hl-text">入講当日に商品を変えた。「変えちゃダメ」という思い込みを脱いだ瞬間から、<strong>すべてが動き始めた。</strong></p>
+  </div>
+</section>
+
+<!-- ══ 06 anoiro ══ -->
+<section class="story" id="s06">
+  <div class="s-idx"><div class="s-num">06</div><span class="s-genre">スラッシュキルト</span></div>
+  <div class="s-name">anoiro（アノイロ）</div>
+  <div class="s-sub">旧ブランドから全リニューアル</div>
+  <div class="s-hl">委託販売だけだった私が、4ヶ月でオンライン直販月商55万円を達成した。</div>
+
+  <p class="blk-label">成長の記録</p>
+  <div class="growth-wrap">
+    <div class="growth-label-row">
+      <span class="growth-lbl">月商の変化</span>
+      <span class="growth-ratio">¥0（直販）→ ¥555,700</span>
+    </div>
+    <div class="growth-track"><div class="growth-fill" style="width:100%"></div></div>
+    <div class="growth-pts">
+      <div class="growth-pt"><span class="growth-pt-val dim">¥0</span><span class="growth-pt-lbl">入講前（直販）</span></div>
+      <div class="growth-pt"><span class="growth-pt-val">¥555,700</span><span class="growth-pt-lbl">入講翌月</span></div>
+    </div>
+  </div>
+
+  <p class="blk-label">主要指標</p>
+  <div class="metrics">
+    <div class="met"><span class="met-v">¥555,700</span><span class="met-l">入講翌月の月商</span></div>
+    <div class="met"><span class="met-v">ROAS<br>×13</span><span class="met-l">初広告の<br>費用対効果</span></div>
+    <div class="met"><span class="met-v">¥24,800</span><span class="met-l">リニューアル後<br>の新単価</span></div>
+  </div>
+
+  <p class="blk-label">転換の経緯</p>
+  <div class="timeline">
+    <div class="tl-items">
+      <div class="tl-item">
+        <span class="tl-date">入講前</span>
+        <p class="tl-text">販売は委託中心でBASE直販はほぼゼロ。ショップ名「ふわもこキルト屋さん」は目指す世界観と合わず、価格も手間に見合っていなかった</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年1月（入講後）</span>
+        <p class="tl-text">「もう作るのやめます」という告知リールの台本がコーチのフィードバックで大きく変わった。「ふわもこキルト屋さん」を閉店し、「anoiro」として生まれ変わる宣言</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年1月末</span>
+        <p class="tl-text">一点もの完売＋常時受注が積み上がり、月商555,700円。自身が「当たり前に最高額」と表現した月に</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年2月（リニューアルプレオープン）</span>
+        <p class="tl-text">広告費16,000円に対して売上224,200円。ROAS13倍</p>
+      </div>
+    </div>
+  </div>
+  <p class="blk-label">要点</p>
+  <div class="highlight">
+    <span class="hl-icon">📌</span>
+    <p class="hl-text">ブランド名・価格・訴求軸のすべてを変えた。<strong>「ブランドは、売りながら育てるもの」</strong>を体現した4ヶ月。</p>
+  </div>
+</section>
+
+<!-- ══ 07 doublemoon ══ -->
+<section class="story" id="s07">
+  <div class="s-idx"><div class="s-num">07</div><span class="s-genre">エイ革手縫い・職人歴22年</span></div>
+  <div class="s-name">doublemoon</div>
+  <div class="s-sub">百貨店出身・オンライン未経験</div>
+  <div class="s-hl">20年の職人技が、3ヶ月でオンラインで動き出した。</div>
+
+  <p class="blk-label">成長の記録</p>
+  <div class="growth-wrap">
+    <div class="growth-label-row">
+      <span class="growth-lbl">Instagramリーチの変化</span>
+      <span class="growth-ratio">×85倍</span>
+    </div>
+    <div class="growth-track"><div class="growth-fill" style="width:85%"></div></div>
+    <div class="growth-pts">
+      <div class="growth-pt"><span class="growth-pt-val dim">526</span><span class="growth-pt-lbl">入講前の月間リーチ</span></div>
+      <div class="growth-pt"><span class="growth-pt-val">44,710</span><span class="growth-pt-lbl">3ヶ月後</span></div>
+    </div>
+  </div>
+
+  <p class="blk-label">成長の記録（続き）</p>
+  <div class="growth-wrap">
+    <div class="growth-label-row">
+      <span class="growth-lbl">オンライン月商の変化</span>
+      <span class="growth-ratio">¥0 → ¥309,600（販売会2日間）</span>
+    </div>
+    <div class="growth-track"><div class="growth-fill" style="width:78%"></div></div>
+    <div class="growth-pts">
+      <div class="growth-pt"><span class="growth-pt-val dim">¥0</span><span class="growth-pt-lbl">入講前</span></div>
+      <div class="growth-pt"><span class="growth-pt-val">¥309,600</span><span class="growth-pt-lbl">初販売会2日間</span></div>
+    </div>
+  </div>
+
+  <p class="blk-label">主要指標</p>
+  <div class="metrics">
+    <div class="met"><span class="met-v">¥309,600</span><span class="met-l">初販売会<br>2日間の売上</span></div>
+    <div class="met"><span class="met-v">×85</span><span class="met-l">リーチの伸び率<br>（3ヶ月）</span></div>
+    <div class="met"><span class="met-v">11,000</span><span class="met-l">バズったリール<br>再生数（元500）</span></div>
+  </div>
+
+  <p class="blk-label">転換の経緯</p>
+  <div class="timeline">
+    <div class="tl-items">
+      <div class="tl-item">
+        <span class="tl-date">入講前</span>
+        <p class="tl-text">コロナ禍で百貨店出店が激減。BASE売上ゼロ、月間リーチ526という状態からスタート</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">初回ZOOM（2026年1月5日）</span>
+        <p class="tl-text">「ボールペンでいい」——Apple Watchへの違和感が解消され、コンテンツの方向性が決まった</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年1月</span>
+        <p class="tl-text">投稿したリールが突然バズり11,000再生を記録（元平均500再生）</p>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2026年2月</span>
+        <p class="tl-text">リーチが22倍になったにもかかわらず手が止まった。自ら月次レポートに正直な分析を書き、コーチへ送った</p>
+      </div>
+      <div class="tl-item key">
+        <span class="tl-date">2026年3月（初の販売会）</span>
+        <p class="tl-text">2日間で309,600円。月間リーチは526から44,710へ（×85倍）</p>
+      </div>
+    </div>
+  </div>
+  <p class="blk-label">要点</p>
+  <div class="highlight">
+    <span class="hl-icon">📌</span>
+    <p class="hl-text">1300年前の正倉院に残るエイ革の歴史。<strong>22年分の職人技は、正しく届ける場所を得て、初めて動き出した。</strong></p>
+  </div>
+</section>
+
+</div><!-- /stories -->
+
+<section class="cta">
+  <span class="cta-eye">Bright Up</span>
+  <h2 class="cta-h">あなたの「止まっている理由」を、<br>一緒に取り除きます。</h2>
+  <p class="cta-p">まずは個別相談でご自身の現在地をお聞かせください。入講の可否はその後ご案内します。</p>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSfg4CqWCaCgJ5z3mtqyIEIhnO5OjRh5QH65Klw6qRU2xoIpRw/viewform?usp=dialog" class="cta-btn" target="_blank" rel="noopener">Bright Up 個別相談に申し込む</a>
+  <p class="cta-note">※ 審査制のため、全員が入学できるわけではありません</p>
+</section>
+<footer class="ft">© bright up by HANA / All Rights Reserved.</footer>
+
+<script>
+const ss = document.querySelectorAll('.story[id]');
+const ns = document.querySelectorAll('.snav-a');
+new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      ns.forEach(n => n.classList.remove('on'));
+      const a = document.querySelector(`.snav-a[href="#${e.target.id}"]`);
+      if (a) { a.classList.add('on'); a.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }); }
+    }
+  });
+}, { threshold: 0.35 }).observe ? ss.forEach(s => new IntersectionObserver(es => {
+  es.forEach(e => {
+    if (e.isIntersecting) {
+      ns.forEach(n => n.classList.remove('on'));
+      const a = document.querySelector(`.snav-a[href="#${e.target.id}"]`);
+      if (a) { a.classList.add('on'); a.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' }); }
+    }
+  });
+}, { threshold: 0.35 }).observe(s)) : null;
+</script>
+</body>
+</html>
